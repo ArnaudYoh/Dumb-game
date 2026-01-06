@@ -1,101 +1,220 @@
+/**
+ * The KeyPush Game - Custom Styles
+ *
+ * This stylesheet defines custom styling for the keyboard pressing game.
+ * It uses the 'Actor' font family from Google Fonts for all text elements.
+ *
+ * Color Scheme:
+ * - Primary (Blue): #428bca / #357ebd
+ * - Danger (Red): #c63702 / #C24032
+ * - Success (Green): #5cb85c / #51b651
+ */
+
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+
 body {
-	text-align: center; 
+	text-align: center;  /* Center all content horizontally */
 }
 
 button {
 	display: inline-block;
-	width: 105px; 
+	width: 105px;  /* Fixed width for consistent button sizing */
 }
 
+/* ========================================
+   TYPOGRAPHY & TEXT ELEMENTS
+   ======================================== */
+
+/**
+ * Main game title
+ * Displays "The KeyPush Game" and "Be and Act Stupid"
+ */
 .title {
 	font-family: 'Actor';
 	margin-top : 2%;
 	font-size: 45px;
-	font-weight: bold;  
-}
-
-.secondtlt{
-	font-family: 'Actor'; 
-	margin-top: 1%; 
-	font-size: 30px; 
 	font-weight: bold;
 }
 
+/**
+ * Secondary title / Subtitle
+ * Dynamically added by JavaScript to show:
+ * - "Solo Mode" or "Versus Mode" after selection
+ * - Countdown numbers and results
+ */
+.secondtlt{
+	font-family: 'Actor';
+	margin-top: 1%;
+	font-size: 30px;
+	font-weight: bold;
+}
+
+/**
+ * Temporary text elements
+ * Used for countdown numbers (3, 2, 1, "Start!") that fade in/out
+ * Created and removed dynamically by JavaScript
+ */
 .temp {
-	font-family: 'Actor'; 
-	margin-top: 4%; 
-	font-size: 25px; 
-	font-weight: bold;	
+	font-family: 'Actor';
+	margin-top: 4%;
+	font-size: 25px;
+	font-weight: bold;
 }
 
+/* ========================================
+   LAYOUT & POSITIONING
+   ======================================== */
+
+/**
+ * Player mode selection container
+ * Contains "1 Player" and "2 Players" buttons
+ */
 .players {
-	margin-top: 17%; 
+	margin-top: 17%;  /* Vertical spacing from title */
 }
 
+/**
+ * Spacing divider between player selection buttons
+ * Creates horizontal gap between "1 Player" and "2 Players" buttons
+ */
+.divider{
+	display: inline-block;
+	height: auto;
+	width: 8%;
+}
+
+/* ========================================
+   BUTTON STYLES & INTERACTIONS
+   ======================================== */
+
+/**
+ * Custom button styling for all game buttons
+ * Provides:
+ * - Smooth transition for press animation
+ * - Removal of default browser outline
+ * - Relative positioning for press effect
+ */
 .mybtn{
-	transition:all .03s linear;
-    position:relative;
-    outline:medium none;
-    -moz-outline-style:none;
+	transition:all .03s linear;  /* Smooth animation for all property changes */
+    position:relative;           /* Required for top offset on press */
+    outline:medium none;         /* Remove focus outline */
+    -moz-outline-style:none;     /* Firefox-specific outline removal */
     border:0px;
 }
 
+/**
+ * Remove focus outline when button is focused
+ * Prevents blue outline on click in some browsers
+ */
 .mybtn:focus{
 	outline:medium none;
     -moz-outline-style:none;
 }
 
+/**
+ * Button press effect - moves button down
+ * Applied when button is actually clicked/pressed
+ */
 .mybtn:active{
-	top: 3px; 
+	top: 3px;  /* Move button down to create pressed appearance */
 }
 
+/**
+ * Active state for keyboard-triggered button press
+ * JavaScript adds this class when corresponding key is pressed
+ * Creates same visual effect as mouse click
+ */
 .active{
-	top: 3px;
+	top: 3px;  /* Move button down to simulate press */
 }
 
-.divider{
-	display: inline-block;
-	height: auto; 
-	width: 8%; 
-}
+/* ========================================
+   BUTTON COLOR SCHEMES
+   ======================================== */
 
- .btn-success {
+/**
+ * Green button (Success style)
+ * Used for: Start button
+ * Features 3D effect with layered box-shadows for depth
+ */
+.btn-success {
     box-shadow:0 0 0 1px #5cb85c inset, 0 0 0 2px rgba(255,255,255,0.15) inset, 0 4px 0 0 #51b651, 0 4px 0 1px rgba(0,0,0,0.4), 0 4px 4px 1px rgba(0,0,0,0.5);
     background-color:#5cb85c;
 }
 
+/**
+ * Blue button (Primary style)
+ * Used for: "1 Player" button, Player 1's 'S' key button
+ * Features 3D effect with layered box-shadows for depth
+ */
 .btn-primary {
     box-shadow:0 0 0 1px #428bca inset, 0 0 0 2px rgba(255,255,255,0.15) inset, 0 4px 0 0 #357ebd, 0 4px 0 1px rgba(0,0,0,0.4), 0 4px 4px 1px rgba(0,0,0,0.5);
     background-color:#428bca;
 }
 
+/**
+ * Red button (Danger style)
+ * Used for: "2 Players" button, spacebar button, Player 2's 'L' key button
+ * Features 3D effect with layered box-shadows for depth
+ */
 .btn-danger {
     box-shadow:0 0 0 1px #c63702 inset, 0 0 0 2px rgba(255,255,255,0.15) inset, 0 4px 0 0 #C24032, 0 4px 0 1px rgba(0,0,0,0.4), 0 4px 4px 1px rgba(0,0,0,0.5);
     background-color:#c63702;
 }
 
+/* ========================================
+   GAME MODE SECTIONS
+   ======================================== */
+
+/**
+ * Start button positioning
+ * Initially hidden, shown after player mode selection
+ */
 .start {
-	margin-top: 13%; 
+	margin-top: 13%;
+	display: none;  /* Hidden by default, shown via JavaScript */
+}
+
+/**
+ * Generic hidden class
+ * Used for solo and versus mode containers
+ * JavaScript removes this class to show the appropriate game interface
+ */
+.myhidden {
 	display: none;
 }
 
-.myhidden {
-	display: none; 
+/**
+ * Solo mode game container
+ * Contains instructions and spacebar button
+ */
+.solo {
+	margin-top: 10%;
 }
 
-.solo { 
-	margin-top: 10%;  
-}
+/* ========================================
+   TEXT & RESULTS
+   ======================================== */
 
+/**
+ * Paragraph styling
+ * Used for game instructions and messages
+ */
 p {
-	font-family: 'Actor'; 
-	margin-top: 10%; 
-	margin-bottom: 3%; 
-	font-size: 25px; 
-	font-weight: 600; 
+	font-family: 'Actor';
+	margin-top: 10%;
+	margin-bottom: 3%;
+	font-size: 25px;
+	font-weight: 600;
 }
 
+/**
+ * Result text styling
+ * Used for displaying final scores and game outcomes
+ */
 .result {
-	margin-top: 10%; 
+	margin-top: 10%;
 }
 
