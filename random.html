@@ -1,3 +1,19 @@
+<!--
+	The KeyPush Game - Main HTML File
+
+	A humorous keyboard pressing game where players compete to press keys as fast as possible.
+
+	Game Modes:
+	- Solo Mode: Press spacebar as many times as possible in 10 seconds
+	- Versus Mode: Two players compete using 'S' and 'L' keys
+
+	Dependencies:
+	- Bootstrap 3.x (for styling and grid layout)
+	- jQuery 1.11.3 (for DOM manipulation and animations)
+	- Google Fonts: Raleway and Actor (for typography)
+	- script1.js (game logic and interaction handlers)
+	- css/style.css (custom styling)
+-->
 <html>
 
 <head>
@@ -5,46 +21,65 @@
 		The KeyPush Game
 	</title>
 
+	<!-- External Stylesheets -->
 	<link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
 	<link href='http://fonts.googleapis.com/css?family=Raleway:700' rel='stylesheet' type='text/css'>
 	<link href='http://fonts.googleapis.com/css?family=Actor' rel='stylesheet' type='text/css'>
 	<link rel="stylesheet" href='css/style.css'>
 
+	<!-- External Scripts -->
 	<script src='https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js'></script>
 	<script src="bootstrap/js/bootstrap.min.js"></script>
 	<script type="text/javascript" src='script1.js'></script>
 
 </head>
 <body>
+	<!-- ========== MAIN TITLE ========== -->
+	<!-- Displayed throughout the game; subtitle (.secondtlt) is dynamically added by JavaScript -->
 	<div class='title'>
 		The KeyPush Game <br>
 		Be and Act Stupid
 	</div>
+
+	<!-- ========== PLAYER MODE SELECTION ========== -->
+	<!-- Initial menu where users choose between solo or versus mode -->
+	<!-- Hidden by JavaScript when a mode is selected -->
 	<div class="players">
 		<button class='one btn mybtn btn-lg btn-primary'> 1 Player </button>
-		<div class='divider '></div>
+		<div class='divider '></div>  <!-- Spacing between buttons -->
 		<button class='two btn mybtn btn-lg btn-danger'> 2 Players </button>
-		
 	</div>
-	
+
+	<!-- ========== START BUTTON ========== -->
+	<!-- Initially hidden (display: none), shown after mode selection -->
+	<!-- Clicking this button triggers the countdown and game start -->
 	<button class='start mybtn btn btn-lg btn-success'> Start </button>
-	
+
+	<!-- ========== SOLO MODE INTERFACE ========== -->
+	<!-- Hidden by default (myhidden class), shown when solo mode starts -->
+	<!-- Contains instructions and the spacebar button visualization -->
 	<div class="solo myhidden">
 		<div class="text">
 			<p> Press the corresponding key as much as you can ! </p>
 		</div>
+		<!-- Button shows visual feedback when spacebar is pressed -->
 		<button class='toclick btn mybtn btn-lg btn-danger'> SPACE </button>
 	</div>
-	
-	<div class="versus myhidden container-fluid"> 
+
+	<!-- ========== VERSUS MODE INTERFACE ========== -->
+	<!-- Hidden by default (myhidden class), shown when versus mode starts -->
+	<!-- Uses Bootstrap grid for responsive two-column layout -->
+	<div class="versus myhidden container-fluid">
 		<div class="text">
 			<p> Press the corresponding key as much as you can ! </p>
 		</div>
 		<div class="row">
-			<div class="col-sm-4 col-sm-offset-1 col-xs-5 col-md-3 col-md-offset-2" > 
+			<!-- Player 1 Button (S key) -->
+			<div class="col-sm-4 col-sm-offset-1 col-xs-5 col-md-3 col-md-offset-2" >
 				<button class='toclick1 btn mybtn btn-lg btn-primary'> S </button>
 			</div>
-			<div class="col-sm-4 col-sm-offset-2 col-xs-5 col-xs-offset-2 col-md-3 col-md-offset-2"> 
+			<!-- Player 2 Button (L key) -->
+			<div class="col-sm-4 col-sm-offset-2 col-xs-5 col-xs-offset-2 col-md-3 col-md-offset-2">
 				<button class='toclick2 btn mybtn btn-lg btn-danger'> L </button>
 			</div>
 		</div>
